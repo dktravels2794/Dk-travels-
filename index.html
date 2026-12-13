@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>DK Travels (RL-2794) | আন্তর্জাতিক জনশক্তি রপ্তানি ও ট্রাভেল এজেন্সি</title>
+  <meta name="description" content="DK Travels (RL-2794) - বাংলাদেশ সরকার অনুমোদিত আন্তর্জাতিক রিক্রুটিং ও ট্রাভেল এজেন্সি। মঙ্গোলিয়া, লাওস, ভিয়েতনাম, সিশেলস ও ইউরোপে বৈধ ওয়ার্ক ভিসা সহায়তা।" />
+  <meta name="theme-color" content="#0f2544" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-light: #1a3a68;
+      --gold: #d99b26;
+      --gold-soft: #fef6e6;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 37, 68, 0.07);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* Top Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--gold), #f3ba4a);
+      color: var(--navy);
+      font-weight: 800; font-size: 18px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title h1 { font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .brand-title span { font-size: 11.5px; color: #cbd5e1; display: block; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-install { background: var(--gold); color: var(--navy); }
+    .btn-lang { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d4276 100%);
+      color: #fff;
+      padding: 36px 16px 44px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 155, 38, 0.2);
+      border: 1px solid rgba(217, 155, 38, 0.5);
+      color: #fcd34d;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h2 { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+    .hero p { color: #e2e8f0; font-size: 15px; max-width: 680px; margin-bottom: 20px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .btn-wa {
+      background: var(--green); color: #fff;
+      padding: 12px 20px; border-radius: 12px;
+      font-weight: 700; font-size: 15px;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-call {
+      background: #fff; color: var(--navy);
+      padding: 12px 20px; border-radius: 12px;
+      font-weight: 700; font-size: 15px;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .cred-strip {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 12px; color: #cbd5e1;
+    }
+    .cred-chip {
+      background: rgba(255,255,255,0.08);
+      padding: 4px 10px; border-radius: 8px;
+    }
+
+    /* Section */
+    section { margin-top: 28px; }
+    .sec-head { margin-bottom: 14px; }
+    .sec-head h3 { font-size: 20px; font-weight: 700; color: var(--navy); }
+    .sec-head p { font-size: 13.5px; color: var(--muted); }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: #fff; color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #92400e;
+      font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h4 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    .card-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 600; color: var(--text);
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .card-link { color: var(--green); font-weight: 700; font-size: 13.5px; }
+
+    /* Circular Poster Card */
+    .circular-img {
+      width: 100%; height: 170px; object-fit: cover;
+      border-radius: 12px; margin-bottom: 10px;
+      background: #e2e8f0;
+    }
+
+    /* Interactive Mini Cards */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .mini-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+      cursor: pointer; box-shadow: var(--shadow);
+    }
+    .mini-card h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 4px; }
+    .mini-card p { font-size: 13px; color: var(--muted); }
+
+    /* Form */
+    .form-box {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-family: inherit;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 8px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none;
+      padding: 14px 16px; font-weight: 700; font-size: 14.5px;
+      color: var(--navy); display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-a { padding: 0 16px 14px; font-size: 13.5px; color: var(--muted); display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Fraud Alert */
+    .alert-box {
+      background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: 14px; padding: 16px; color: #78350f;
+      font-size: 13.5px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px; background: var(--navy); color: #cbd5e1;
+      padding: 28px 16px; font-size: 13px;
+    }
+    footer h4 { color: #fff; font-size: 16px; margin-bottom: 6px; }
+    .admin-trigger {
+      margin-top: 14px; display: inline-block;
+      background: rgba(255,255,255,0.1); color: #fcd34d;
+      padding: 6px 14px; border-radius: 8px; font-size: 12.5px;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 10px 14px; display: flex; gap: 10px; z-index: 99;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    }
+    .bottom-bar a {
+      flex: 1; text-align: center; padding: 11px;
+      border-radius: 12px; font-weight: 700; font-size: 14px;
+    }
+    .bb-call { background: var(--navy); color: #fff; }
+    .bb-wa { background: var(--green); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 200;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 20px; max-width: 500px; width: 100%;
+      max-height: 88vh; overflow-y: auto; padding: 20px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #f1f5f9; font-weight: 700;
+    }
+    .modal-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 13.5px;
+    }
+    .modal-box ul { padding-left: 18px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-bar">
+    <div class="brand">
+      <div class="brand-logo">DK</div>
+      <div class="brand-title">
+        <h1 data-bn="ডিকে ট্রাভেলস (DK Travels)" data-en="DK Travels Official">ডিকে ট্রাভেলস (DK Travels)</h1>
+        <span>RL-2794 | Govt. Approved Recruiting Agency</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-pill btn-install" onclick="installApp()" id="installBtn">📲 অ্যাপ ইনস্টল</button>
+      <button class="btn-pill btn-lang" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge" data-bn="✅ অনুমোদিত রিক্রুটিং লাইসেন্স: RL-2794" data-en="✅ Approved Recruiting License: RL-2794">✅ অনুমোদিত রিক্রুটিং লাইসেন্স: RL-2794</div>
+    <h2 data-bn="বিশ্বস্ত ও বৈধ উপায়ে বিদেশে কর্মসংস্থানের নিরাপদ ঠিকানা" data-en="Your Trusted Gateway to Legal Overseas Employment">বিশ্বস্ত ও বৈধ উপায়ে বিদেশে কর্মসংস্থানের নিরাপদ ঠিকানা</h2>
+    <p data-bn="মঙ্গোলিয়া, লাওস, ভিয়েতনাম, সিশেলস ও ইউরোপের বিভিন্ন দেশে সরাসরি নিয়োগকর্তার অধীনে ওয়ার্ক পারমিট, ভিসা প্রসেসিং এবং বিএমইটি ক্লিয়ারেন্স সহায়তা।" data-en="Direct employer work permits, visa processing, and BMET manpower clearance for Mongolia, Laos, Vietnam, Seychelles, and Europe.">মঙ্গোলিয়া, লাওস, ভিয়েতনাম, সিশেলস ও ইউরোপের বিভিন্ন দেশে সরাসরি নিয়োগকর্তার অধীনে ওয়ার্ক পারমিট, ভিসা প্রসেসিং এবং বিএমইটি ক্লিয়ারেন্স সহায়তা।</p>
+    <div class="hero-btns">
+      <a class="btn-wa" href="https://wa.me/996709410162?text=আসসালামু%20আলাইকুম%20DK%20Travels,%20আমি%20বিদেশে%20চাকরির%20তথ্য%20জানতে%20চাই।" target="_blank">💬 WhatsApp: +996 709 410 162</a>
+      <a class="btn-call" href="tel:+8801921652926">📞 কল করুন: +880 192 165 2926</a>
+    </div>
+    <div class="cred-strip">
+      <span class="cred-chip">Proprietor: Md. Sohag Mia</span>
+      <span class="cred-chip">Trade License: TRAD/DNCC/002818/2026</span>
+      <span class="cred-chip">TIN: 674144510450</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Job Circulars -->
+  <section>
+    <div class="sec-head">
+      <h3 data-bn="🔥 চলমান চাকরির বিজ্ঞপ্তি" data-en="🔥 Active Job Circulars">🔥 চলমান চাকরির বিজ্ঞপ্তি</h3>
+      <p data-bn="দেশ অনুযায়ী বাছাই করুন এবং সরাসরি হোয়াটসঅ্যাপে আবেদন করুন" data-en="Filter by country and apply directly via WhatsApp">দেশ অনুযায়ী বাছাই করুন এবং সরাসরি হোয়াটসঅ্যাপে আবেদন করুন</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterJobs('all', this)">সব দেশ (All)</button>
+      <button class="filter-btn" onclick="filterJobs('Mongolia', this)">মঙ্গোলিয়া</button>
+      <button class="filter-btn" onclick="filterJobs('Laos', this)">লাওস</button>
+      <button class="filter-btn" onclick="filterJobs('Vietnam', this)">ভিয়েতনাম</button>
+      <button class="filter-btn" onclick="filterJobs('Seychelles', this)">সিশেলস</button>
+      <button class="filter-btn" onclick="filterJobs('Europe', this)">ইউরোপ ও সেন্ট্রাল এশিয়া</button>
+    </div>
+    <div class="grid" id="circularGrid"></div>
+  </section>
+
+  <!-- Countries -->
+  <section>
+    <div class="sec-head">
+      <h3 data-bn="🌍 গন্তব্য দেশসমূহ (বিস্তারিত জানতে চাপুন)" data-en="🌍 Destination Countries (Tap for Details)">🌍 গন্তব্য দেশসমূহ (বিস্তারিত জানতে চাপুন)</h3>
+      <p data-bn="বেতন, কাজের পরিবেশ, চুক্তির মেয়াদ ও ভিসা প্রসেসিং সময় জানুন" data-en="Check salary range, work environment, contract terms, and visa timeline">বেতন, কাজের পরিবেশ, চুক্তির মেয়াদ ও ভিসা প্রসেসিং সময় জানুন</p>
+    </div>
+    <div class="mini-grid" id="countryGrid"></div>
+  </section>
+
+  <!-- Sectors -->
+  <section>
+    <div class="sec-head">
+      <h3 data-bn="🏗️ মূল শিল্প খাতসমূহ" data-en="🏗️ Key Industry Sectors">🏗️ মূল শিল্প খাতসমূহ</h3>
+      <p data-bn="আপনার দক্ষতা অনুযায়ী খাত নির্বাচন করে বিস্তারিত দেখুন" data-en="Select a sector matching your skills to see full requirements">আপনার দক্ষতা অনুযায়ী খাত নির্বাচন করে বিস্তারিত দেখুন</p>
+    </div>
+    <div class="mini-grid" id="sectorGrid"></div>
+  </section>
+
+  <!-- Services & Process -->
+  <section>
+    <div class="sec-head">
+      <h3 data-bn="📋 আমাদের সেবাসমূহ ও ৪-ধাপের প্রক্রিয়া" data-en="📋 Our Services & 4-Step Process">📋 আমাদের সেবাসমূহ ও ৪-ধাপের প্রক্রিয়া</h3>
+      <p data-bn="স্বচ্ছ ও ধাপে ধাপে ভিসা এবং ম্যানপাওয়ার প্রসেসিং" data-en="Transparent step-by-step visa and manpower processing">স্বচ্ছ ও ধাপে ধাপে ভিসা এবং ম্যানপাওয়ার প্রসেসিং</p>
+    </div>
+    <div class="mini-grid" id="processGrid"></div>
+  </section>
+
+  <!-- Quick Apply -->
+  <section>
+    <div class="sec-head">
+      <h3 data-bn="📝 দ্রুত আবেদন ফর্ম (সরাসরি WhatsApp)" data-en="📝 Quick Application Form (Direct WhatsApp)">📝 দ্রুত আবেদন ফর্ম (সরাসরি WhatsApp)</h3>
+      <p data-bn="তথ্য পূরণ করে পাঠালে সরাসরি আমাদের অফিসিয়াল হোয়াটসঅ্যাপে চলে যাবে" data-en="Fill out your details to send directly to our official WhatsApp">তথ্য পূরণ করে পাঠালে সরাসরি আমাদের অফিসিয়াল হোয়াটসঅ্যাপে চলে যাবে</p>
+    </div>
+    <div class="form-box">
+      <div class="form-grid">
+        <div class="field">
+          <label>পূর্ণ নাম (Full Name)</label>
+          <input type="text" id="appName" placeholder="আপনার নাম লিখুন" />
+        </div>
+        <div class="field">
+          <label>পাসপোর্ট নম্বর (Passport No)</label>
+          <input type="text" id="appPass" placeholder="যেমন: A01234567" />
+        </div>
+        <div class="field">
+          <label>পছন্দের দেশ (Preferred Country)</label>
+          <select id="appCountry">
+            <option value="Mongolia">মঙ্গোলিয়া (Mongolia)</option>
+            <option value="Laos">লাওস (Laos)</option>
+            <option value="Vietnam">ভিয়েতনাম (Vietnam)</option>
+            <option value="Seychelles">সিশেলস (Seychelles)</option>
+            <option value="Kyrgyzstan / Uzbekistan">কিরগিজস্তান / উজবেকিস্তান</option>
+            <option value="Serbia / Armenia">সার্বিয়া / আর্মেনিয়া</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>কাজের ধরন / দক্ষতা (Trade / Skill)</label>
+          <input type="text" id="appTrade" placeholder="যেমন: ওয়েল্ডার, ড্রাইভার, হোটেল, ফ্যাক্টরি" />
+        </div>
+      </div>
+      <button class="btn-wa" style="margin-top:14px; width:100%; justify-content:center;" onclick="submitQuickApply()">✅ হোয়াটসঅ্যাপে আবেদন পাঠান (+996 709 410 162)</button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sec-head">
+      <h3 data-bn="❓ সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)" data-en="❓ Frequently Asked Questions">❓ সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h3>
+    </div>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- Fraud Warning -->
+  <section>
+    <div class="alert-box">
+      <strong>⚠️ নিরাপত্তা ও প্রতারণা সতর্কতা:</strong> DK Travels-এর কোনো অনুমোদিত লেনদেন বা পাসপোর্ট জমা দেওয়ার আগে অবশ্যই সরাসরি আমাদের অফিসিয়াল হোয়াটসঅ্যাপ (<strong>+996 709 410 162</strong>) অথবা সরাসরি কল নম্বরে (<strong>+880 192 165 2926</strong>) কথা বলে নিশ্চিত হয়ে নেবেন। কোনো মধ্যস্বত্বভোগীর কথায় বিভ্রান্ত হবেন না।
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <h4>DK Travels (RL-2794)</h4>
+    <p>Proprietor: Md. Sohag Mia | Trade License: TRAD/DNCC/002818/2026 | TIN: 674144510450</p>
+    <p style="margin-top:6px;">📍 উত্তরা সেক্টর-৭ (রাজউক কর্মচারী কমার্শিয়াল কমপ্লেক্স, ৩য় তলা, শপ-২০) ও ৩৬ রোকেয়া ম্যানশন, নয়াপল্টন, ঢাকা।</p>
+    <p style="margin-top:6px;">💬 WhatsApp: +996 709 410 162 | 📞 Call: +880 192 165 2926</p>
+    <button class="admin-trigger" onclick="openAdmin()">🔐 প্রশাসক (Admin Panel)</button>
+  </div>
+</footer>
+
+<div class="bottom-bar">
+  <a class="bb-call" href="tel:+8801921652926">📞 এখনই কল করুন</a>
+  <a class="bb-wa" href="https://wa.me/996709410162" target="_blank">💬 হোয়াটসঅ্যাপ</a>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  let lang = 'bn';
+  let deferredPrompt = null;
+  const ADMIN_PIN = '2818';
+
+  const defaultCirculars = [
+    { id: 1, country: 'Mongolia', title: 'মঙ্গোলিয়া — কনস্ট্রাকশন, ওয়েল্ডিং ও হেভি ড্রাইভার', salary: '৳৮৫,০০০ – ১,৩০,০০০', desc: 'থাকা ও খাবার কোম্পানি বহন করবে। ২ বছরের নবায়নযোগ্য ওয়ার্ক পারমিট ভিসা।' },
+    { id: 2, country: 'Laos', title: 'লাওস — কৃষি, ফ্যাক্টরি ও জেনারেল ওয়ার্কার', salary: '৳৫৫,০০০ – ৭৫,০০০', desc: 'দ্রুত ভিসা প্রসেসিং, সহজ শর্তাবলি এবং ওভারটাইম সুবিধা।' },
+    { id: 3, country: 'Vietnam', title: 'ভিয়েতনাম — গার্মেন্টস, সুইং অপারেটর ও নির্মাণ কর্মী', salary: '৳৬০,০০০ – ৮৫,০০০', desc: 'দক্ষ ও আধাদক্ষ কর্মীদের জন্য সরাসরি কোম্পানি ভিসা।' },
+    { id: 4, country: 'Seychelles', title: 'সিশেলস — হোটেল, রিসোর্ট, হাউসকিপিং ও কিচেন স্টাফ', salary: '৳৬৫,০০০ – ৯৫,০০০', desc: 'ইংরেজি কথা বলার প্রাথমিক দক্ষতা থাকলে অগ্রাধিকার।' },
+    { id: 5, country: 'Europe', title: 'সার্বিয়া ও কিরগিজস্তান — ওয়্যারহাউস, ফ্যাক্টরি ও নির্মাণ', salary: '৳৭৫,০০০ – ১,১৫,০০০', desc: 'বৈধ ওয়ার্ক পারমিট ও বিএমইটি স্মার্ট কার্ডসহ নিরাপদ যাত্রা।' }
+  ];
+
+  let circulars = JSON.parse(localStorage.getItem('dk_circulars') || 'null') || defaultCirculars;
+
+  const countries = [
+    { name: '🇲🇳 মঙ্গোলিয়া (Mongolia)', salary: '৳৮৫,০০০ – ১,৩০,০০০', time: '৪৫–৬০ দিন', roles: 'ওয়েল্ডার, কার্পেন্টার, টাওয়ার ক্রেন, হেভি ড্রাইভার, অটো মেকানিক', docs: 'মূল পাসপোর্ট, পুলিশ ক্লিয়ারেন্স, মেডিকেল ফিটনেস, অভিজ্ঞতার সনদ' },
+    { name: '🇱🇦 লাওস (Laos)', salary: '৳৫৫,০০০ – ৭৫,০০০', time: '৩০–৪৫ দিন', roles: 'ফ্যাক্টরি ওয়ার্কার, কৃষি কর্মী, প্যাকেজিং ও হেল্পার', docs: 'মূল পাসপোর্ট, এনআইডি, পাসপোর্ট সাইজ ছবি, মেডিকেল রিপোর্ট' },
+    { name: '🇻🇳 ভিয়েতনাম (Vietnam)', salary: '৳৬০,০০০ – ৮৫,০০০', time: '৩০–৪৫ দিন', roles: 'সুইং মেশিন অপারেটর, টেক্সটাইল কর্মী, নির্মাণ শ্রমিক', docs: 'মূল পাসপোর্ট, কাজের ভিডিও (অপারেটরদের জন্য), ছবি' },
+    { name: '🇸🇨 সিশেলস (Seychelles)', salary: '৳৬৫,০০০ – ৯৫,০০০', time: '৪৫–৬০ দিন', roles: 'ওয়েটার, রুম অ্যাটেনডেন্ট, কিচেন পোর্টার, রিসোর্ট স্টাফ', docs: 'পাসপোর্ট, পূর্ণাঙ্গ সিভি, সাদা ব্যাকগ্রাউন্ড ছবি, পুলিশ ক্লিয়ারেন্স' },
+    { name: '🇰🇬 কিরগিজস্তান ও উজবেকিস্তান', salary: '৳৬০,০০০ – ৯০,০০০', time: '৩০–৪৫ দিন', roles: 'গার্মেন্টস অপারেটর, কনস্ট্রাকশন, ফুড প্রসেসিং', docs: 'মূল পাসপোর্ট, এনআইডি ও মেডিকেল ফিটনেস' },
+    { name: '🇷🇸 সার্বিয়া ও আর্মেনিয়া', salary: '৳৮০,০০০ – ১,২০,০০০', time: '৬০–৯০ দিন', roles: 'ইন্ডাস্ট্রিয়াল ওয়ার্কার, মেসন, কার্পেন্টার, হেল্পার', docs: 'বৈধ পাসপোর্ট, পুলিশ ক্লিয়ারেন্স (Apostille), মেডিকেল' }
+  ];
+
+  const sectors = [
+    { name: '🏗️ নির্মাণ ও অবকাঠামো', info: 'ওয়েল্ডার, রাজমিস্ত্রি, কার্পেন্টার, রড বাইন্ডার ও ক্রেন অপারেটর নিয়োগ।', docs: 'পাসপোর্ট, ট্রেড টেস্ট/কাজের ভিডিও, পুলিশ ক্লিয়ারেন্স' },
+    { name: '🏨 হোটেল ও আতিথেয়তা', info: 'রিসোর্ট হাউসকিপিং, কিচেন হেল্পার, ওয়েটার ও লন্ড্রি স্টাফ।', docs: 'পাসপোর্ট, সিভি, সাদা ব্যাকগ্রাউন্ড ছবি, মেডিকেল' },
+    { name: '🏭 ফ্যাক্টরি ও গার্মেন্টস', info: 'সুইং অপারেটর, কার্টন ফ্যাক্টরি, প্যাকেজিং ও মেশিন অপারেটর।', docs: 'পাসপোর্ট, এনআইডি, কাজের অভিজ্ঞতা (যদি থাকে)' },
+    { name: '🚛 ড্রাইভিং ও অটোমোবাইল', info: 'হেভি ট্রাক ড্রাইভার, ফর্কলিফট অপারেটর ও গাড়ির মেকানিক।', docs: 'বৈধ ড্রাইভিং লাইসেন্স, পাসপোর্ট, পুলিশ ক্লিয়ারেন্স' }
+  ];
+
+  const processes = [
+    { step: 'ধাপ ০১: বিনামূল্যে পরামর্শ ও যাচাই', time: '১–২ দিন', info: 'আপনার পাসপোর্ট ও দক্ষতা যাচাই করে উপযুক্ত দেশ ও কাজের সঠিক তথ্য প্রদান।', docs: 'পাসপোর্ট কপি ও এনআইডি' },
+    { step: 'ধাপ ০২: কাগজপত্র ও মেডিকেল', time: '৭–১০ দিন', info: 'পুলিশ ক্লিয়ারেন্স আবেদন ও অনুমোদিত মেডিকেল সেন্টারে স্বাস্থ্য পরীক্ষা সম্পন্ন।', docs: 'মূল পাসপোর্ট ও ছবি' },
+    { step: 'ধাপ ০৩: ওয়ার্ক ভিসা ও বিএমইটি', time: '৩০–৬০ দিন', info: 'নিয়োগকর্তার ওয়ার্ক পারমিট, দূতাবাস ভিসা স্ট্যাম্পিং ও বিএমইটি ম্যানপাওয়ার ক্লিয়ারেন্স।', docs: 'ভিসা কপি, ফিঙ্গারপ্রিন্ট ও ব্যাংক অ্যাকাউন্ট তথ্য' },
+    { step: 'ধাপ ০৪: এয়ার টিকেট ও নিরাপদ যাত্রা', time: 'যাত্রার পূর্বে', info: 'এয়ার টিকেট কনফার্মেশন, এয়ারপোর্ট ইমিগ্রেশন ব্রিফিং এবং বিদেশে রিসিভিং সহায়তা।', docs: 'পাসপোর্ট, ভিসা, বিএমইটি স্মার্ট কার্ড ও টিকেট' }
+  ];
+
+  const faqs = [
+    { q: 'ভিসা প্রসেসিং হতে সাধারণত কত দিন সময় লাগে?', a: 'দেশভেদে সাধারণত ৩০ থেকে ৬০ কার্যদিবস সময় লাগে। ওয়ার্ক পারমিট আসার পর দূতাবাস ও বিএমইটি ক্লিয়ারেন্স সম্পন্ন করা হয়।' },
+    { q: 'প্রাথমিক আবেদনের জন্য কী কী কাগজপত্র লাগবে?', a: 'কমপক্ষে ১ বছর মেয়াদসহ বৈধ পাসপোর্ট, জাতীয় পরিচয়পত্র (NID) এবং সাদা ব্যাকগ্রাউন্ডের পাসপোর্ট সাইজ ছবি প্রয়োজন।' },
+    { q: 'ভিসা ও বিএমইটি ক্লিয়ারেন্স অনলাইনে যাচাই করা যাবে কি?', a: 'হ্যাঁ, প্রতিটি ওয়ার্ক পারমিট, ভিসা এবং সরকারি বিএমইটি ম্যানপাওয়ার স্মার্ট কার্ড সম্পূর্ণ অনলাইনে যাচাইযোগ্য।' }
+  ];
+
+  function renderCirculars(filter = 'all') {
+    const grid = document.getElementById('circularGrid');
+    const list = filter === 'all' ? circulars : circulars.filter(c => c.country === filter);
+    grid.innerHTML = list.map(c => `
+      <div class="card">
+        ${c.img ? `<img src="${c.img}" class="circular-img" alt="${c.title}">` : ''}
+        <span class="card-tag">${c.country}</span>
+        <h4>${c.title}</h4>
+        <p>${c.desc}</p>
+        <div class="card-meta">
+          <span>বেতন: ${c.salary}</span>
+          <a class="card-link" href="https://wa.me/996709410162?text=${encodeURIComponent('আসসালামু আলাইকুম DK Travels, আমি ' + c.title + ' পদে আবেদন করতে চাই।')}" target="_blank">আবেদন করুন →</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterJobs(country, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCirculars(country);
+  }
+
+  function renderMiniCards() {
+    document.getElementById('countryGrid').innerHTML = countries.map((c, i) => `
+      <div class="mini-card" onclick="openCountry(${i})">
+        <h4>${c.name}</h4>
+        <p>বেতন: ${c.salary} • প্রসেসিং: ${c.time}</p>
+      </div>
+    `).join('');
+
+    document.getElementById('sectorGrid').innerHTML = sectors.map((s, i) => `
+      <div class="mini-card" onclick="openSector(${i})">
+        <h4>${s.name}</h4>
+        <p>${s.info}</p>
+      </div>
+    `).join('');
+
+    document.getElementById('processGrid').innerHTML = processes.map((p, i) => `
+      <div class="mini-card" onclick="openProcess(${i})">
+        <h4>${p.step}</h4>
+        <p>সময়সীমা: ${p.time} — বিস্তারিত দেখতে চাপুন</p>
+      </div>
+    `).join('');
+
+    document.getElementById('faqList').innerHTML = faqs.map(f => `
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span>${f.q}</span><span>+</span>
+        </button>
+        <div class="faq-a">${f.a}</div>
+      </div>
+    `).join('');
+  }
+
+  function showModal(html) {
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('detailModal').classList.add('show');
+  }
+  function closeModal() { document.getElementById('detailModal').classList.remove('show'); }
+
+  function openCountry(i) {
+    const c = countries[i];
+    showModal(`
+      <span class="card-tag">গন্তব্য দেশের বিস্তারিত গাইড</span>
+      <h3 style="color:var(--navy); margin-bottom:8px;">${c.name}</h3>
+      <div class="modal-box">
+        <p><strong>সম্ভাব্য মাসিক বেতন:</strong> ${c.salary}</p>
+        <p><strong>ভিসা প্রসেসিং সময়:</strong> ${c.time}</p>
+        <p style="margin-top:6px;"><strong>চাহিদাসম্পন্ন পদসমূহ:</strong> ${c.roles}</p>
+        <p style="margin-top:6px;"><strong>প্রয়োজনীয় কাগজপত্র:</strong> ${c.docs}</p>
+      </div>
+      <a class="btn-wa" style="width:100%; justify-content:center; margin-bottom:8px;" href="https://wa.me/996709410162?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি ' + c.name + ' ভিসা সম্পর্কে বিস্তারিত জানতে চাই।')}" target="_blank">💬 WhatsApp (+996 709 410 162)</a>
+      <a class="btn-call" style="width:100%; justify-content:center; border:1px solid var(--border);" href="tel:+8801921652926">📞 সরাসরি কল (+880 192 165 2926)</a>
+    `);
+  }
+
+  function openSector(i) {
+    const s = sectors[i];
+    showModal(`
+      <span class="card-tag">শিল্প খাত ও চাকরির তথ্য</span>
+      <h3 style="color:var(--navy); margin-bottom:8px;">${s.name}</h3>
+      <p>${s.info}</p>
+      <div class="modal-box"><strong>প্রয়োজনীয় কাগজপত্র:</strong><p>${s.docs}</p></div>
+      <a class="btn-wa" style="width:100%; justify-content:center;" href="https://wa.me/996709410162?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি ' + s.name + ' খাতে কাজের জন্য আবেদন করতে চাই।')}" target="_blank">💬 WhatsApp-এ যোগাযোগ করুন</a>
+    `);
+  }
+
+  function openProcess(i) {
+    const p = processes[i];
+    showModal(`
+      <span class="card-tag">সময়সীমা: ${p.time}</span>
+      <h3 style="color:var(--navy); margin-bottom:8px;">${p.step}</h3>
+      <p>${p.info}</p>
+      <div class="modal-box"><strong>এই ধাপে প্রয়োজনীয় ডকুমেন্ট:</strong><p>${p.docs}</p></div>
+      <a class="btn-wa" style="width:100%; justify-content:center;" href="https://wa.me/996709410162" target="_blank">💬 সহায়তার জন্য WhatsApp করুন</a>
+    `);
+  }
+
+  function submitQuickApply() {
+    const name = document.getElementById('appName').value.trim();
+    const pass = document.getElementById('appPass').value.trim();
+    const country = document.getElementById('appCountry').value;
+    const trade = document.getElementById('appTrade').value.trim();
+    if (!name) { alert('অনুগ্রহ করে আপনার নাম লিখুন।'); return; }
+    const msg = `আসসালামু আলাইকুম DK Travels,%0Aনাম: ${encodeURIComponent(name)}%0Aপাসপোর্ট: ${encodeURIComponent(pass || 'নেই')}%0Aদেশ: ${encodeURIComponent(country)}%0Aকাজের ধরন: ${encodeURIComponent(trade || 'যেকোনো')}`;
+    window.open(`https://wa.me/996709410162?text=${msg}`, '_blank');
+  }
+
+  function openAdmin() {
+    const pin = prompt('অ্যাডমিন পিন দিন (Admin PIN):');
+    if (pin !== ADMIN_PIN) { if (pin !== null) alert('ভুল পিন!'); return; }
+    renderAdminModal();
+  }
+
+  function renderAdminModal() {
+    showModal(`
+      <h3 style="color:var(--navy); margin-bottom:10px;">🔐 অ্যাডমিন প্যানেল (নতুন বিজ্ঞাপন যোগ করুন)</h3>
+      <div class="field" style="margin-bottom:8px;"><label>দেশ</label>
+        <select id="admCountry"><option>Mongolia</option><option>Laos</option><option>Vietnam</option><option>Seychelles</option><option>Europe</option></select>
+      </div>
+      <div class="field" style="margin-bottom:8px;"><label>বিজ্ঞপ্তির শিরোনাম</label><input id="admTitle" placeholder="যেমন: মঙ্গোলিয়া — ওয়েল্ডার নিয়োগ"></div>
+      <div class="field" style="margin-bottom:8px;"><label>বেতন সীমা</label><input id="admSalary" placeholder="যেমন: ৳৯০,০০০ – ১,২০,০০০"></div>
+      <div class="field" style="margin-bottom:8px;"><label>বিস্তারিত বিবরণ</label><textarea id="admDesc" rows="2" placeholder="থাকা-খাওয়া ও ভিসার তথ্য"></textarea></div>
+      <div class="field" style="margin-bottom:10px;"><label>পোস্টার ছবি (ঐচ্ছিক)</label><input type="file" id="admImg" accept="image/*"></div>
+      <button class="btn-wa" style="width:100%; justify-content:center; margin-bottom:14px;" onclick="addCircular()">➕ বিজ্ঞাপন প্রকাশ করুন</button>
+      <h4 style="margin-bottom:8px;">বর্তমান বিজ্ঞাপনসমূহ:</h4>
+      ${circulars.map(c => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:13px;">
+          <span>${c.title}</span>
+          <button style="background:#ef4444; color:#fff; padding:4px 8px; border-radius:6px;" onclick="deleteCircular(${c.id})">মুছুন</button>
+        </div>
+      `).join('')}
+    `);
+  }
+
+  function addCircular() {
+    const country = document.getElementById('admCountry').value;
+    const title = document.getElementById('admTitle').value.trim();
+    const salary = document.getElementById('admSalary').value.trim() || 'আলোচনা সাপেক্ষে';
+    const desc = document.getElementById('admDesc').value.trim() || 'বিস্তারিত জানতে হোয়াটসঅ্যাপে যোগাযোগ করুন।';
+    const file = document.getElementById('admImg').files[0];
+    if (!title) { alert('শিরোনাম লিখুন'); return; }
+
+    const save = (imgData) => {
+      circulars.unshift({ id: Date.now(), country, title, salary, desc, img: imgData || '' });
+      localStorage.setItem('dk_circulars', JSON.stringify(circulars));
+      renderCirculars();
+      renderAdminModal();
+    };
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => save(e.target.result);
+      reader.readAsDataURL(file);
+    } else {
+      save('');
+    }
+  }
+
+  function deleteCircular(id) {
+    circulars = circulars.filter(c => c.id !== id);
+    localStorage.setItem('dk_circulars', JSON.stringify(circulars));
+    renderCirculars();
+    renderAdminModal();
+  }
+
+  function toggleLang() {
+    lang = lang === 'bn' ? 'en' : 'bn';
+    document.getElementById('langBtn').innerText = lang === 'bn' ? 'EN' : 'বাংলা';
+    document.querySelectorAll('[data-bn]').forEach(el => {
+      el.innerText = el.getAttribute('data-' + lang);
+    });
+  }
+
+  // PWA Manifest & Install
+  const manifest = {
+    name: "DK Travels Official (RL-2794)",
+    short_name: "DK Travels",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#0f2544",
+    theme_color: "#0f2544",
+    icons: [{
+      src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230f2544'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='84' fill='%23d99b26'>DK</text></svg>",
+      sizes: "192x192",
+      type: "image/svg+xml"
+    }]
+  };
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest';
+  mLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(mLink);
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    } else {
+      showModal(`
+        <h3 style="color:var(--navy); margin-bottom:8px;">📲 ফোনে অ্যাপ হিসেবে ইনস্টল করার নিয়ম</h3>
+        <div class="modal-box">
+          <p><strong>Android (Chrome):</strong> ব্রাউজারের উপরের ডানদিকে <strong>⋮ (তিন ডট)</strong> মেনুতে চাপুন এবং <strong>"Install app"</strong> বা <strong>"Add to Home screen"</strong> সিলেক্ট করুন।</p>
+          <p style="margin-top:8px;"><strong>iPhone (Safari):</strong> নিচের <strong>Share</strong> বাটনে চেপে <strong>"Add to Home Screen"</strong> সিলেক্ট করুন।</p>
+        </div>
+      `);
+    }
+  }
+
+  renderCirculars();
+  renderMiniCards();
+</script>
+</body>
+</html>
