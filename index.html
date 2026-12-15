@@ -3,461 +3,997 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DK Travels | RL-2794 — International Manpower & Visa Consultancy</title>
-  <meta name="theme-color" content="#0f4c81" />
+  <title>DK Travels (RL-2794) | International Manpower & Visa Consultancy</title>
+  <meta name="description" content="DK Travels (RL-2794) — International manpower recruitment, candidate CV, medical, certificate & 2-3 min skill video verification, and visa status portal." />
+  <meta name="theme-color" content="#0f2544" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #0f4c81;
-      --secondary: #1b6ca8;
-      --accent: #f59e0b;
-      --bg: #f4f7fb;
+      --navy: #0f2544;
+      --navy-mid: #1a3a68;
+      --gold: #d09b20;
+      --gold-light: #f4b942;
+      --gold-soft: #fef8e7;
+      --emerald: #0f766e;
+      --bg: #f3f6fa;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 37, 68, 0.07);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 95px;
+    }
+
+    /* Top Bar & Header */
+    .topbar {
+      background: #09182e;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 7px 16px;
+      border-bottom: 1px solid rgba(208, 155, 32, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-badge {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
     header {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 18px 16px; position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 6px 20px rgba(15, 37, 68, 0.18);
+      border-bottom: 2px solid var(--gold);
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 920px; margin: auto; }
-    .brand h1 { font-size: 1.35rem; font-weight: 700; }
-    .brand p { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
-    .lang-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .container { max-width: 920px; margin: 16px auto; padding: 0 14px; }
-    .nav-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(208, 155, 32, 0.35);
+    }
+
+    .brand-info h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    .brand-info p {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .lang-switch {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-switch:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, #16325b 65%, #1f457a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(208, 155, 32, 0.3);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(208, 155, 32, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(208, 155, 32, 0.45);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 720px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .stat-pill span {
+      font-size: 0.76rem;
+      color: #e2e8f0;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
     .tab-btn {
-      background: #fff; border: 1px solid #cbd5e1; color: var(--text);
-      padding: 9px 14px; border-radius: 25px; font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 37, 68, 0.04);
     }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .section { display: none; }
-    .section.active { display: block; }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(15, 37, 68, 0.2);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* Cards & Typography */
     .card {
-      background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
     }
-    .job-badge {
-      display: inline-block; background: #e0f2fe; color: #0369a1;
-      font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 6px;
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .job-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-    .job-meta { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+
+    .section-heading {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .badge-country {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #926306;
+      border: 1px solid rgba(208, 155, 32, 0.4);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .job-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .job-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .job-meta strong {
+      color: var(--text);
+    }
+
+    /* Buttons */
     .btn {
-      display: inline-block; background: var(--primary); color: #fff; border: none;
-      padding: 10px 16px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s ease;
     }
-    .btn-wa { background: #16a34a; }
-    .btn-danger { background: #dc2626; padding: 6px 12px; font-size: 0.8rem; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; margin-right: 6px; margin-top: 6px; }
+
+    .btn:hover {
+      background: var(--navy-mid);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-wa:hover {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 0.92rem; margin-top: 5px; margin-bottom: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      color: var(--text);
+      margin-bottom: 12px;
     }
-    label { font-size: 0.86rem; font-weight: 600; color: var(--text); }
-    .status-box { padding: 14px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; margin-top: 10px; }
-    .guide-item { border-left: 4px solid var(--accent); padding-left: 12px; margin-bottom: 12px; }
-    .doc-links a { display: inline-block; margin: 4px 8px 4px 0; color: var(--primary); font-weight: 600; font-size: 0.86rem; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #ffffff;
+    }
+
+    .doc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .doc-link {
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .status-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .guide-box {
+      border-left: 4px solid var(--gold);
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 12px;
+    }
+
+    .office-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .office-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
     footer {
-      text-align: center; font-size: 0.8rem; color: var(--muted); padding: 20px 14px;
-      border-top: 1px solid #e2e8f0; margin-top: 24px; line-height: 1.6;
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 22px 14px;
+      margin-top: 28px;
+      border-top: 3px solid var(--gold);
+      line-height: 1.7;
     }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    /* Floating AI Assistant */
     .ai-fab {
-      position: fixed; bottom: 18px; right: 18px; background: linear-gradient(135deg, #0f4c81, #2563eb);
-      color: #fff; border: none; border-radius: 50px; padding: 13px 18px; font-size: 0.9rem;
-      font-weight: 700; box-shadow: 0 6px 18px rgba(15,76,129,0.35); cursor: pointer; z-index: 200;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: linear-gradient(135deg, var(--navy), #1e40af);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 37, 68, 0.35);
+      cursor: pointer;
+      z-index: 200;
     }
+
     .ai-modal {
-      display: none; position: fixed; bottom: 76px; right: 16px; width: calc(100% - 32px); max-width: 380px;
-      background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.22);
-      border: 1px solid #cbd5e1; z-index: 250; overflow: hidden;
+      display: none;
+      position: fixed;
+      bottom: 78px;
+      right: 16px;
+      width: calc(100% - 32px);
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 16px 38px rgba(15, 37, 68, 0.25);
+      border: 1px solid #cbd5e1;
+      z-index: 250;
+      overflow: hidden;
     }
-    .ai-header { background: var(--primary); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-    .ai-body { height: 260px; overflow-y: auto; padding: 12px; background: #f8fafc; font-size: 0.88rem; }
-    .msg { margin-bottom: 10px; padding: 9px 12px; border-radius: 12px; max-width: 85%; line-height: 1.45; }
-    .msg-bot { background: #e2e8f0; color: #0f172a; }
-    .msg-user { background: var(--primary); color: #fff; margin-left: auto; }
-    .ai-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px; background: #fff; border-top: 1px solid #e2e8f0; }
-    .chip { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; border-radius: 15px; padding: 4px 10px; font-size: 0.76rem; cursor: pointer; }
-    .ai-input { display: flex; border-top: 1px solid #e2e8f0; }
-    .ai-input input { margin: 0; border: none; border-radius: 0; flex: 1; }
-    .ai-input button { background: var(--primary); color: #fff; border: none; padding: 0 16px; font-weight: 700; cursor: pointer; }
+
+    .ai-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .ai-body {
+      height: 265px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f8fafc;
+      font-size: 0.88rem;
+    }
+
+    .msg {
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      max-width: 86%;
+      line-height: 1.45;
+    }
+
+    .msg-bot {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .msg-user {
+      background: var(--navy);
+      color: #ffffff;
+      margin-left: auto;
+    }
+
+    .ai-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .chip {
+      background: var(--gold-soft);
+      color: #7c5303;
+      border: 1px solid rgba(208, 155, 32, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ai-input {
+      display: flex;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .ai-input input {
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      flex: 1;
+      background: #ffffff;
+    }
+
+    .ai-input button {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <h1>DK Travels (RL-2794)</h1>
-      <p id="subTitle">বিশ্বস্ত আন্তর্জাতিক জনশক্তি রপ্তানি ও ভিসা কনসালটেন্সি | ID/WhatsApp: +996708410162</p>
-    </div>
-    <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
-  </div>
-</header>
-
-<div class="container">
-  <div class="nav-tabs">
-    <button class="tab-btn active" onclick="showTab('jobs', this)" id="tJobs">চাকরির বিজ্ঞাপন</button>
-    <button class="tab-btn" onclick="showTab('portfolio', this)" id="tPortfolio">সিভি ও কাজের ভিডিও</button>
-    <button class="tab-btn" onclick="showTab('status', this)" id="tStatus">পাসপোর্ট / ভিসা চেক</button>
-    <button class="tab-btn" onclick="showTab('guide', this)" id="tGuide">ভিসা গাইড ও অফিস</button>
-    <button class="tab-btn" onclick="showTab('admin', this)" id="tAdmin">প্রশাসক (Admin)</button>
-  </div>
-
-  <!-- 1. JOBS SECTION -->
-  <div id="jobs" class="section active">
-    <div id="jobList"></div>
-  </div>
-
-  <!-- 2. CV, MEDICAL, CERTIFICATE & 2-3 MIN SKILL VIDEO SECTION -->
-  <div id="portfolio" class="section">
-    <div class="card">
-      <h3 style="color:var(--primary); margin-bottom:6px;">সিভি, মেডিকেল রিপোর্ট, সার্টিফিকেট ও ২–৩ মিনিটের কাজের ভিডিও যুক্ত করুন</h3>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
-        প্রার্থীর দক্ষতা যাচাই ও বায়ার/নিয়োগকর্তার কাছে পাঠানোর জন্য প্রয়োজনীয় ডকুমেন্ট ও কাজের ভিডিও লিংক যুক্ত করুন:
-      </p>
-
-      <label>প্রার্থীর পূর্ণ নাম *</label>
-      <input type="text" id="cName" placeholder="যেমন: মো. করিম মিয়া" />
-
-      <label>পাসপোর্ট নম্বর ও পছন্দের দেশ *</label>
-      <input type="text" id="cPassportTrade" placeholder="যেমন: A12345678 — মঙ্গোলিয়া (ওয়েল্ডার / হেভি ড্রাইভার)" />
-
-      <label>সিভি (CV / Bio-data) লিংক</label>
-      <input type="url" id="cCv" placeholder="Google Drive বা PDF লিংক (https://...)" />
-
-      <label>মেডিকেল রিপোর্ট লিংক</label>
-      <input type="url" id="cMedical" placeholder="মেডিকেল রিপোর্টের ছবি/PDF লিংক (https://...)" />
-
-      <label>সার্টিফিকেট লিংক (শিক্ষাগত / ট্রেড / ট্রেনিং)</label>
-      <input type="url" id="cCert" placeholder="সার্টিফিকেটের লিংক (https://...)" />
-
-      <label>দক্ষ কাজের ভিডিও লিংক (২ থেকে ৩ মিনিট) *</label>
-      <input type="url" id="cVideo" placeholder="২–৩ মিনিটের কাজের ভিডিওর Drive / YouTube লিংক (https://...)" />
-
-      <button class="btn" onclick="saveCandidate()">প্রোফাইল সেভ করুন</button>
-      <button class="btn btn-wa" style="margin-left:6px;" onclick="sendCandidateToWhatsApp()">WhatsApp-এ পাঠান</button>
-    </div>
-
-    <div id="candidateList"></div>
-  </div>
-
-  <!-- 3. PASSPORT / VISA STATUS SECTION -->
-  <div id="status" class="section">
-    <div class="card">
-      <h3 style="color:var(--primary); margin-bottom:8px;">পাসপোর্ট ও ভিসা স্ট্যাটাস যাচাই</h3>
-      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">আপনার পাসপোর্ট নম্বর লিখে বর্তমান অবস্থা দেখুন:</p>
-      <input type="text" id="passportInput" placeholder="যেমন: A12345678" />
-      <button class="btn" onclick="checkPassport()">স্ট্যাটাস দেখুন</button>
-      <div id="statusResult"></div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-badge">✓ Government Approved Recruiting Agency • RL-2794</span>
+      <span>Contact / ID: <strong>+996708410162</strong> • Trade License: TRAD/DNCC/002818/2026</span>
     </div>
   </div>
 
-  <!-- 4. VISA GUIDE & OFFICE INFO -->
-  <div id="guide" class="section">
-    <div class="card">
-      <h3 style="color:var(--primary); margin-bottom:12px;">প্রয়োজনীয় কাগজপত্র ও ভিসা গাইড</h3>
-      <div class="guide-item">
-        <strong>১. বৈধ পাসপোর্ট ও সিভি:</strong> কমপক্ষে ১ বছর মেয়াদী পাসপোর্ট, পূর্ণাঙ্গ সিভি এবং কাজের অভিজ্ঞতার বিবরণ।
-      </div>
-      <div class="guide-item">
-        <strong>২. মেডিকেল রিপোর্ট ও সার্টিফিকেট:</strong> নির্ধারিত মেডিকেল সেন্টারের রিপোর্ট, এনআইডি, ছবি ও ট্রেড/শিক্ষাগত সার্টিফিকেট।
-      </div>
-      <div class="guide-item">
-        <strong>৩. ২–৩ মিনিটের দক্ষ কাজের ভিডিও:</strong> বাস্তব কাজের স্পষ্ট ভিডিও (যেমন: ওয়েল্ডিং, কার্পেন্ট্রি, প্লাম্বিং, ড্রাইভিং বা মেশিন চালানো) ভিসা ও বায়ার অনুমোদনে বড় সহায়তা করে।
-      </div>
-      <div class="guide-item">
-        <strong>৪. অফিস ঠিকানা, আইডি ও লাইসেন্স:</strong><br/>
-        Proprietor: Md. Sohag Mia | RL-2794 | Contact / ID: +996708410162<br/>
-        Trade License: TRAD/DNCC/002818/2026 | TIN: 674144510450<br/>
-        উত্তরা অফিস: Plot-69, Rajuk Karmachari Commercial Complex (3rd Floor, Shop-20), Sector-7, Uttara, Dhaka-1230<br/>
-        নয়াপল্টন অফিস: ৩৬, রোকেয়া ম্যানশন, লিফট ৭, রুম ৮০২, নয়াপল্টন, ঢাকা
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. ADMIN PANEL -->
-  <div id="admin" class="section">
-    <div class="card" id="adminLoginBox">
-      <h3 style="color:var(--primary); margin-bottom:8px;">প্রশাসক লগইন (Admin)</h3>
-      <input type="password" id="adminPin" placeholder="পিন লিখুন (2818)" />
-      <button class="btn" onclick="loginAdmin()">প্রবেশ করুন</button>
-    </div>
-
-    <div id="adminDashboard" style="display:none;">
-      <div class="card">
-        <h3 style="color:var(--primary); margin-bottom:10px;">নতুন চাকরির বিজ্ঞাপন যোগ করুন</h3>
-        <input type="text" id="jCountry" placeholder="দেশের নাম (যেমন: মঙ্গোলিয়া)" />
-        <input type="text" id="jRole" placeholder="পদের নাম (যেমন: কনস্ট্রাকশন ওয়ার্কার / ওয়েল্ডার)" />
-        <input type="text" id="jSalary" placeholder="বেতন ও সুবিধা (যেমন: ৭৫,০০০ - ৯৫,০০০ টাকা + থাকা ফ্রি)" />
-        <textarea id="jNote" rows="2" placeholder="বিস্তারিত তথ্য (ডিউটি সময়, বয়স, ২–৩ মিনিট কাজের ভিডিও প্রয়োজন কি না)"></textarea>
-        <button class="btn" onclick="addJob()">বিজ্ঞাপন প্রকাশ করুন</button>
-      </div>
-
-      <div class="card">
-        <h3 style="color:var(--primary); margin-bottom:10px;">পাসপোর্ট স্ট্যাটাস আপডেট করুন</h3>
-        <input type="text" id="pNum" placeholder="পাসপোর্ট নম্বর (যেমন: A12345678)" />
-        <input type="text" id="pName" placeholder="কর্মীর নাম" />
-        <input type="text" id="pCountry" placeholder="দেশ (যেমন: Mongolia)" />
-        <select id="pStage">
-          <option value="ডকুমেন্ট, সিভি ও ভিডিও জমা নেওয়া হয়েছে">ডকুমেন্ট, সিভি ও ভিডিও জমা নেওয়া হয়েছে</option>
-          <option value="মেডিকেল রিপোর্ট ও সার্টিফিকেট যাচাই সম্পন্ন">মেডিকেল রিপোর্ট ও সার্টিফিকেট যাচাই সম্পন্ন</option>
-          <option value="ওয়ার্ক পারমিট / ভিসা প্রসেসিং চলছে">ওয়ার্ক পারমিট / ভিসা প্রসেসিং চলছে</option>
-          <option value="ভিসা ইস্যু হয়েছে — ফ্লাইট প্রস্তুতি">ভিসা ইস্যু হয়েছে — ফ্লাইট প্রস্তুতি</option>
-        </select>
-        <button class="btn" onclick="savePassport()">স্ট্যাটাস সেভ করুন</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  © 2026 DK Travels (RL-2794) | Proprietor: Md. Sohag Mia<br/>
-  Contact / ID: +996708410162 | Trade License: TRAD/DNCC/002818/2026
-</footer>
-
-<!-- Floating AI Chatbot -->
-<button class="ai-fab" onclick="toggleAI()">🤖 AI সহায়তা</button>
-<div class="ai-modal" id="aiModal">
-  <div class="ai-header">
-    <strong>DK Travels AI সহায়ক</strong>
-    <span style="cursor:pointer; font-size:1.1rem;" onclick="toggleAI()">✕</span>
-  </div>
-  <div class="ai-body" id="aiBody">
-    <div class="msg msg-bot">আসসালামু আলাইকুম! সিভি, মেডিকেল রিপোর্ট, সার্টিফিকেট, ২–৩ মিনিটের কাজের ভিডিও বা বিদেশের ভিসা সম্পর্কে কী জানতে চান?</div>
-  </div>
-  <div class="ai-chips">
-    <span class="chip" onclick="askPreset('২–৩ মিনিটের কাজের ভিডিও কীভাবে দেব?')">কাজের ভিডিও</span>
-    <span class="chip" onclick="askPreset('সিভি, মেডিকেল ও সার্টিফিকেট কী লাগবে?')">ডকুমেন্ট</span>
-    <span class="chip" onclick="askPreset('মঙ্গোলিয়া ভিসা সম্পর্কে জানতে চাই')">মঙ্গোলিয়া ভিসা</span>
-  </div>
-  <div class="ai-input">
-    <input type="text" id="aiText" placeholder="আপনার প্রশ্ন লিখুন..." onkeypress="if(event.key==='Enter') sendAI()" />
-    <button onclick="sendAI()">পাঠান</button>
-  </div>
-</div>
-
-<script>
-  // অফিসিয়াল যোগাযোগ ও হোয়াটসঅ্যাপ আইডি নম্বর
-  const CONTACT_ID_NUMBER = "+996708410162";
-  const WHATSAPP_NUMBER = "996708410162";
-
-  let lang = 'bn';
-  let jobs = JSON.parse(localStorage.getItem('dk_jobs')) || [
-    {
-      id: 1,
-      country: "মঙ্গোলিয়া (Mongolia)",
-      role: "কনস্ট্রাকশন ওয়ার্কার, ওয়েল্ডার ও কার্পেন্টার",
-      salary: "৭৫,০০০ – ৯৫,০০০ টাকা (থাকা ও খাওয়া কোম্পানি বহন করবে)",
-      note: "বয়স ২১–৪৫ বছর। দ্রুত ভিসা প্রসেসিং। সিভি, মেডিকেল, সার্টিফিকেট ও ২–৩ মিনিটের কাজের ভিডিও অগ্রাধিকার পাবে।"
-    },
-    {
-      id: 2,
-      country: "মঙ্গোলিয়া (Mongolia)",
-      role: "হেভি ট্রাক ড্রাইভার ও মেশিন অপারেটর",
-      salary: "৯০,০০০ – ১,২০,০০০ টাকা + ওভারটাইম",
-      note: "বৈধ ড্রাইভিং লাইসেন্স ও বাস্তব কাজের ভিডিও থাকতে হবে।"
-    }
-  ];
-
-  let candidates = JSON.parse(localStorage.getItem('dk_candidates')) || [];
-
-  let passports = JSON.parse(localStorage.getItem('dk_passports')) || {
-    "A12345678": { name: "নমুনা কর্মী", country: "Mongolia", stage: "ওয়ার্ক পারমিট / ভিসা প্রসেসিং চলছে" }
-  };
-
-  function renderJobs() {
-    const list = document.getElementById('jobList');
-    const isAdmin = document.getElementById('adminDashboard').style.display === 'block';
-    list.innerHTML = jobs.map(j => `
-      <div class="card">
-        <span class="job-badge">${j.country}</span>
-        <div class="job-title">${j.role}</div>
-        <div class="job-meta">
-          <strong>বেতন:</strong> ${j.salary}<br/>
-          ${j.note}
+  <header>
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-emblem">DK</div>
+        <div class="brand-info">
+          <h1 id="brandTitle">DK Travels (RL-2794)</h1>
+          <p id="brandSubtitle">International Manpower Recruitment & Visa Consultancy • ID/WhatsApp: +996708410162</p>
         </div>
-        <a class="btn btn-wa" target="_blank" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('আসসালামু আলাইকুম DK Travels (' + CONTACT_ID_NUMBER + '), আমি ' + j.country + ' এর ' + j.role + ' পদের জন্য আবেদন করতে চাই।')}">
-          WhatsApp-এ আবেদন করুন
-        </a>
-        ${isAdmin ? `<button class="btn btn-danger" style="margin-left:8px;" onclick="deleteJob(${j.id})">মুছুন</button>` : ''}
       </div>
-    `).join('');
-  }
+      <button class="lang-switch" onclick="toggleLang()" id="langBtn">English</button>
+    </div>
+  </header>
 
-  function buildCandidateSummary() {
-    const name = document.getElementById('cName').value.trim();
-    const info = document.getElementById('cPassportTrade').value.trim();
-    const cv = document.getElementById('cCv').value.trim();
-    const med = document.getElementById('cMedical').value.trim();
-    const cert = document.getElementById('cCert').value.trim();
-    const vid = document.getElementById('cVideo').value.trim();
-    return { name, info, cv, med, cert, vid };
-  }
-
-  function saveCandidate() {
-    const d = buildCandidateSummary();
-    if (!d.name || !d.info) return alert('প্রার্থীর নাম এবং পাসপোর্ট/পদের তথ্য লিখুন');
-    candidates.unshift({ id: Date.now(), ...d });
-    localStorage.setItem('dk_candidates', JSON.stringify(candidates));
-    renderCandidates();
-    alert('প্রার্থীর সিভি, ডকুমেন্ট ও কাজের ভিডিও প্রোফাইল সেভ হয়েছে!');
-  }
-
-  function sendCandidateToWhatsApp() {
-    const d = buildCandidateSummary();
-    if (!d.name || !d.info) return alert('আগে প্রার্থীর নাম ও তথ্য লিখুন');
-    const text = `আসসালামু আলাইকুম DK Travels (ID: ${CONTACT_ID_NUMBER}),\nপ্রার্থীর তথ্য:\nনাম: ${d.name}\nপাসপোর্ট/পদ: ${d.info}\nসিভি: ${d.cv || 'নেই'}\nমেডিকেল রিপোর্ট: ${d.med || 'নেই'}\nসার্টিফিকেট: ${d.cert || 'নেই'}\n২–৩ মিনিট কাজের ভিডিও: ${d.vid || 'নেই'}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
-  }
-
-  function renderCandidates() {
-    const box = document.getElementById('candidateList');
-    if (!candidates.length) {
-      box.innerHTML = '';
-      return;
-    }
-    box.innerHTML = candidates.map(c => `
-      <div class="card">
-        <div class="job-title">${c.name}</div>
-        <div class="job-meta">${c.info}</div>
-        <div class="doc-links">
-          ${c.cv ? `<a href="${c.cv}" target="_blank">📄 সিভি (CV)</a>` : ''}
-          ${c.med ? `<a href="${c.med}" target="_blank">🩺 মেডিকেল রিপোর্ট</a>` : ''}
-          ${c.cert ? `<a href="${c.cert}" target="_blank">🎓 সার্টিফিকেট</a>` : ''}
-          ${c.vid ? `<a href="${c.vid}" target="_blank">🎥 ২–৩ মিনিট কাজের ভিডিও</a>` : ''}
+  <div class="container">
+    <section class="hero-banner">
+      <div>
+        <span class="hero-tag" id="heroTag">VERIFIED OVERSEAS DEPLOYMENT PARTNER</span>
+        <h2 class="hero-title" id="heroTitle">স্বচ্ছ প্রক্রিয়ায় দক্ষ কর্মী নিয়োগ, ডকুমেন্ট ভেরিফিকেশন ও ভিসা সহায়তা</h2>
+        <p class="hero-sub" id="heroSub">
+          মঙ্গোলিয়া ও আন্তর্জাতিক শ্রমবাজারের জন্য সিভি, মেডিকেল রিপোর্ট, সার্টিফিকেট এবং ২–৩ মিনিটের বাস্তব কাজের ভিডিও যাচাইসহ দ্রুত ও নির্ভরযোগ্য সেবা।
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong>RL-2794</strong>
+          <span>Licensed Agency</span>
         </div>
-        <button class="btn btn-danger btn-sm" onclick="deleteCandidate(${c.id})">মুছুন</button>
+        <div class="stat-pill">
+          <strong>+996708410162</strong>
+          <span>Official ID & WhatsApp</span>
+        </div>
+        <div class="stat-pill">
+          <strong>2–3 Min Video</strong>
+          <span>Skill Verification</span>
+        </div>
+        <div class="stat-pill">
+          <strong>Dhaka Offices</strong>
+          <span>Uttara & Naya Paltan</span>
+        </div>
       </div>
-    `).join('');
-  }
+    </section>
 
-  function deleteCandidate(id) {
-    candidates = candidates.filter(c => c.id !== id);
-    localStorage.setItem('dk_candidates', JSON.stringify(candidates));
-    renderCandidates();
-  }
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('jobs', this)" id="tJobs">চাকরির বিজ্ঞাপন</button>
+      <button class="tab-btn" onclick="showTab('portfolio', this)" id="tPortfolio">সিভি ও কাজের ভিডিও</button>
+      <button class="tab-btn" onclick="showTab('status', this)" id="tStatus">পাসপোর্ট / ভিসা চেক</button>
+      <button class="tab-btn" onclick="showTab('guide', this)" id="tGuide">ভিসা গাইড ও অফিস</button>
+      <button class="tab-btn" onclick="showTab('admin', this)" id="tAdmin">প্রশাসক (Admin)</button>
+    </div>
 
-  function showTab(id, el) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    el.classList.add('active');
-  }
+    <!-- 1. JOBS -->
+    <div id="jobs" class="section active">
+      <div id="jobList"></div>
+    </div>
 
-  function toggleLang() {
-    lang = lang === 'bn' ? 'en' : 'bn';
-    document.getElementById('langBtn').innerText = lang === 'bn' ? 'English' : 'বাংলা';
-    document.getElementById('subTitle').innerText = lang === 'bn'
-      ? 'বিশ্বস্ত আন্তর্জাতিক জনশক্তি রপ্তানি ও ভিসা কনসালটেন্সি | ID/WhatsApp: +996708410162'
-      : 'Trusted International Manpower Recruitment & Visa Consultancy | ID/WhatsApp: +996708410162';
-    document.getElementById('tJobs').innerText = lang === 'bn' ? 'চাকরির বিজ্ঞাপন' : 'Job Circulars';
-    document.getElementById('tPortfolio').innerText = lang === 'bn' ? 'সিভি ও কাজের ভিডিও' : 'CV & Work Video';
-    document.getElementById('tStatus').innerText = lang === 'bn' ? 'পাসপোর্ট / ভিসা চেক' : 'Visa Status';
-    document.getElementById('tGuide').innerText = lang === 'bn' ? 'ভিসা গাইড ও অফিস' : 'Visa Guide & Office';
-    document.getElementById('tAdmin').innerText = lang === 'bn' ? 'প্রশাসক (Admin)' : 'Admin';
-  }
+    <!-- 2. CV, MEDICAL, CERTIFICATE & 2-3 MIN WORK VIDEO -->
+    <div id="portfolio" class="section">
+      <div class="card">
+        <h3 class="section-heading" style="margin-bottom:6px;">প্রার্থীর সিভি, মেডিকেল, সার্টিফিকেট ও ২–৩ মিনিটের কাজের ভিডিও</h3>
+        <p class="job-meta">
+          নিয়োগকর্তা বা বায়ারের অনুমোদনের জন্য প্রার্থীর ডকুমেন্ট লিংক ও ২–৩ মিনিটের দক্ষ কাজের ভিডিও সংরক্ষণ ও সরাসরি WhatsApp-এ পাঠান।
+        </p>
 
-  function checkPassport() {
-    const val = document.getElementById('passportInput').value.trim().toUpperCase();
-    const res = document.getElementById('statusResult');
-    if (!val) return;
-    if (passports[val]) {
-      const p = passports[val];
-      res.innerHTML = `<div class="status-box">
-        <strong>নাম:</strong> ${p.name}<br/>
-        <strong>পাসপোর্ট:</strong> ${val}<br/>
-        <strong>গন্তব্য দেশ:</strong> ${p.country}<br/>
-        <strong>বর্তমান অবস্থা:</strong> <span style="color:#15803d; font-weight:700;">${p.stage}</span>
-      </div>`;
-    } else {
-      res.innerHTML = `<div class="status-box" style="background:#fef2f2; border-color:#fecaca;">
-        এই পাসপোর্ট নম্বরের তথ্য পাওয়া যায়নি। সঠিক নম্বর দিন অথবা ${CONTACT_ID_NUMBER} নম্বরে যোগাযোগ করুন।
-      </div>`;
+        <div class="form-grid">
+          <div>
+            <label>প্রার্থীর পূর্ণ নাম *</label>
+            <input type="text" id="cName" placeholder="যেমন: মো. করিম মিয়া" />
+          </div>
+          <div>
+            <label>পাসপোর্ট নম্বর, দেশ ও পদ *</label>
+            <input type="text" id="cPassportTrade" placeholder="যেমন: A12345678 — মঙ্গোলিয়া (ওয়েল্ডার)" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>সিভি (CV / Bio-data) লিংক</label>
+            <input type="url" id="cCv" placeholder="https://drive.google.com/..." />
+          </div>
+          <div>
+            <label>মেডিকেল রিপোর্ট লিংক</label>
+            <input type="url" id="cMedical" placeholder="https://drive.google.com/..." />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>সার্টিফিকেট লিংক (শিক্ষাগত / ট্রেড)</label>
+            <input type="url" id="cCert" placeholder="https://drive.google.com/..." />
+          </div>
+          <div>
+            <label>দক্ষ কাজের ভিডিও লিংক (২ থেকে ৩ মিনিট) *</label>
+            <input type="url" id="cVideo" placeholder="২–৩ মিনিটের কাজের ভিডিও লিংক (https://...)" />
+          </div>
+        </div>
+
+        <button class="btn" onclick="saveCandidate()">প্রোফাইল সেভ করুন</button>
+        <button class="btn btn-wa" style="margin-left:8px;" onclick="sendCandidateToWhatsApp()">WhatsApp-এ পাঠান</button>
+      </div>
+
+      <div id="candidateList"></div>
+    </div>
+
+    <!-- 3. PASSPORT / VISA STATUS -->
+    <div id="status" class="section">
+      <div class="card">
+        <h3 class="section-heading" style="margin-bottom:6px;">পাসপোর্ট ও ভিসা স্ট্যাটাস যাচাই</h3>
+        <p class="job-meta">আপনার পাসপোর্ট নম্বর লিখে বর্তমান প্রসেসিং অবস্থা দেখুন:</p>
+        <input type="text" id="passportInput" placeholder="যেমন: A12345678" />
+        <button class="btn btn-gold" onclick="checkPassport()">স্ট্যাটাস যাচাই করুন</button>
+        <div id="statusResult"></div>
+      </div>
+    </div>
+
+    <!-- 4. VISA GUIDE & OFFICE INFO -->
+    <div id="guide" class="section">
+      <div class="card">
+        <h3 class="section-heading" style="margin-bottom:12px;">ভিসা গাইডলাইন ও অফিস পরিচিতি</h3>
+        <div class="guide-box">
+          <strong>১. পাসপোর্ট ও সিভি:</strong> বৈধ পাসপোর্ট, পূর্ণাঙ্গ সিভি এবং কাজের অভিজ্ঞতার সঠিক বিবরণ আবশ্যক।
+        </div>
+        <div class="guide-box">
+          <strong>২. মেডিকেল ও সার্টিফিকেট:</strong> অনুমোদিত মেডিকেল রিপোর্ট, এনআইডি, ছবি ও ট্রেড/শিক্ষাগত সার্টিফিকেট প্রস্তুত রাখুন।
+        </div>
+        <div class="guide-box">
+          <strong>৩. ২–৩ মিনিটের কাজের ভিডিও:</strong> প্রার্থীর বাস্তব কাজের স্পষ্ট ভিডিও (ওয়েল্ডিং, কার্পেন্ট্রি, প্লাম্বিং, ড্রাইভিং বা মেশিন অপারেশন) বায়ার অনুমোদনে অত্যন্ত কার্যকর।
+        </div>
+
+        <div class="office-grid">
+          <div class="office-card">
+            <strong style="color:var(--navy);">লাইসেন্স ও অফিসিয়াল তথ্য</strong><br/>
+            Proprietor: Md. Sohag Mia<br/>
+            RL-2794 | Contact / ID: +996708410162<br/>
+            Trade License: TRAD/DNCC/002818/2026<br/>
+            TIN: 674144510450
+          </div>
+          <div class="office-card">
+            <strong style="color:var(--navy);">উত্তরা অফিস</strong><br/>
+            Plot-69, Rajuk Karmachari Commercial Complex (3rd Floor, Shop-20), Sector-7, Uttara, Dhaka-1230
+          </div>
+          <div class="office-card">
+            <strong style="color:var(--navy);">নয়াপল্টন অফিস</strong><br/>
+            ৩৬, রোকেয়া ম্যানশন, লিফট ৭, রুম ৮০২, নয়াপল্টন, ঢাকা
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ADMIN PANEL -->
+    <div id="admin" class="section">
+      <div class="card" id="adminLoginBox">
+        <h3 class="section-heading" style="margin-bottom:8px;">প্রশাসক লগইন (Admin)</h3>
+        <input type="password" id="adminPin" placeholder="পিন লিখুন (2818)" />
+        <button class="btn" onclick="loginAdmin()">প্রবেশ করুন</button>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="card">
+          <h3 class="section-heading" style="margin-bottom:10px;">নতুন চাকরির বিজ্ঞাপন যোগ করুন</h3>
+          <input type="text" id="jCountry" placeholder="দেশের নাম (যেমন: মঙ্গোলিয়া)" />
+          <input type="text" id="jRole" placeholder="পদের নাম (যেমন: কনস্ট্রাকশন ওয়ার্কার / ওয়েল্ডার)" />
+          <input type="text" id="jSalary" placeholder="বেতন ও সুবিধা (যেমন: ৭৫,০০০ - ৯৫,০০০ টাকা + থাকা ফ্রি)" />
+          <textarea id="jNote" rows="2" placeholder="বিস্তারিত তথ্য (বয়স, ডিউটি, সিভি/মেডিকেল/সার্টিফিকেট/২–৩ মিনিট কাজের ভিডিও)"></textarea>
+          <button class="btn" onclick="addJob()">বিজ্ঞাপন প্রকাশ করুন</button>
+        </div>
+
+        <div class="card">
+          <h3 class="section-heading" style="margin-bottom:10px;">পাসপোর্ট স্ট্যাটাস আপডেট করুন</h3>
+          <input type="text" id="pNum" placeholder="পাসপোর্ট নম্বর (যেমন: A12345678)" />
+          <input type="text" id="pName" placeholder="কর্মীর নাম" />
+          <input type="text" id="pCountry" placeholder="দেশ (যেমন: Mongolia)" />
+          <select id="pStage">
+            <option value="ডকুমেন্ট, সিভি ও ভিডিও জমা নেওয়া হয়েছে">ডকুমেন্ট, সিভি ও ভিডিও জমা নেওয়া হয়েছে</option>
+            <option value="মেডিকেল রিপোর্ট ও সার্টিফিকেট যাচাই সম্পন্ন">মেডিকেল রিপোর্ট ও সার্টিফিকেট যাচাই সম্পন্ন</option>
+            <option value="ওয়ার্ক পারমিট / ভিসা প্রসেসিং চলছে">ওয়ার্ক পারমিট / ভিসা প্রসেসিং চলছে</option>
+            <option value="ভিসা ইস্যু হয়েছে — ফ্লাইট প্রস্তুতি">ভিসা ইস্যু হয়েছে — ফ্লাইট প্রস্তুতি</option>
+          </select>
+          <button class="btn" onclick="savePassport()">স্ট্যাটাস সেভ করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 <strong>DK Travels (RL-2794)</strong> | Proprietor: Md. Sohag Mia<br/>
+    Contact / ID: <strong>+996708410162</strong> | Trade License: TRAD/DNCC/002818/2026 | TIN: 674144510450
+  </footer>
+
+  <!-- AI Assistant -->
+  <button class="ai-fab" onclick="toggleAI()">🤖 AI সহায়তা</button>
+  <div class="ai-modal" id="aiModal">
+    <div class="ai-header">
+      <strong>DK Travels AI সহায়ক</strong>
+      <span style="cursor:pointer; font-size:1.1rem;" onclick="toggleAI()">✕</span>
+    </div>
+    <div class="ai-body" id="aiBody">
+      <div class="msg msg-bot">আসসালামু আলাইকুম! সিভি, মেডিকেল রিপোর্ট, সার্টিফিকেট, ২–৩ মিনিটের কাজের ভিডিও বা ভিসা সম্পর্কে কী জানতে চান?</div>
+    </div>
+    <div class="ai-chips">
+      <span class="chip" onclick="askPreset('২–৩ মিনিটের কাজের ভিডিও কীভাবে দেব?')">কাজের ভিডিও</span>
+      <span class="chip" onclick="askPreset('সিভি, মেডিকেল ও সার্টিফিকেট কী লাগবে?')">ডকুমেন্ট</span>
+      <span class="chip" onclick="askPreset('মঙ্গোলিয়া ভিসা সম্পর্কে জানতে চাই')">মঙ্গোলিয়া ভিসা</span>
+    </div>
+    <div class="ai-input">
+      <input type="text" id="aiText" placeholder="আপনার প্রশ্ন লিখুন..." onkeypress="if(event.key==='Enter') sendAI()" />
+      <button onclick="sendAI()">পাঠান</button>
+    </div>
+  </div>
+
+  <script>
+    const CONTACT_ID_NUMBER = "+996708410162";
+    const WHATSAPP_NUMBER = "996708410162";
+
+    let lang = 'bn';
+    let jobs = JSON.parse(localStorage.getItem('dk_jobs')) || [
+      {
+        id: 1,
+        country: "মঙ্গোলিয়া (Mongolia)",
+        role: "কনস্ট্রাকশন ওয়ার্কার, ওয়েল্ডার ও কার্পেন্টার",
+        salary: "৭৫,০০০ – ৯৫,০০০ টাকা (থাকা ও খাওয়া সুবিধা)",
+        note: "বয়স ২১–৪৫ বছর। সিভি, মেডিকেল রিপোর্ট, সার্টিফিকেট ও ২–৩ মিনিটের বাস্তব কাজের ভিডিও অগ্রাধিকার পাবে।"
+      },
+      {
+        id: 2,
+        country: "মঙ্গোলিয়া (Mongolia)",
+        role: "হেভি ট্রাক ড্রাইভার ও মেশিন অপারেটর",
+        salary: "৯০,০০০ – ১,২০,০০০ টাকা + ওভারটাইম",
+        note: "বৈধ ড্রাইভিং লাইসেন্স, অভিজ্ঞতা ও ২–৩ মিনিটের কাজের ভিডিও আবশ্যক।"
+      }
+    ];
+
+    let candidates = JSON.parse(localStorage.getItem('dk_candidates')) || [];
+    let passports = JSON.parse(localStorage.getItem('dk_passports')) || {
+      "A12345678": { name: "নমুনা কর্মী", country: "Mongolia", stage: "ওয়ার্ক পারমিট / ভিসা প্রসেসিং চলছে" }
+    };
+
+    function renderJobs() {
+      const list = document.getElementById('jobList');
+      const isAdmin = document.getElementById('adminDashboard').style.display === 'block';
+      list.innerHTML = jobs.map(j => `
+        <div class="card">
+          <div class="card-header-row">
+            <span class="badge-country">${j.country}</span>
+            <span style="font-size:0.78rem; color:var(--emerald); font-weight:700;">● Verified Demand</span>
+          </div>
+          <div class="job-title">${j.role}</div>
+          <div class="job-meta">
+            <strong>বেতন ও সুবিধা:</strong> ${j.salary}<br/>
+            ${j.note}
+          </div>
+          <a class="btn btn-wa" target="_blank" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('আসসালামু আলাইকুম DK Travels (' + CONTACT_ID_NUMBER + '), আমি ' + j.country + ' এর ' + j.role + ' পদের জন্য আবেদন করতে চাই।')}">
+            WhatsApp-এ আবেদন করুন
+          </a>
+          ${isAdmin ? `<button class="btn btn-danger" style="margin-left:8px;" onclick="deleteJob(${j.id})">মুছুন</button>` : ''}
+        </div>
+      `).join('');
     }
-  }
 
-  function loginAdmin() {
-    if (document.getElementById('adminPin').value === '2818') {
-      document.getElementById('adminLoginBox').style.display = 'none';
-      document.getElementById('adminDashboard').style.display = 'block';
+    function getCandidateData() {
+      return {
+        name: document.getElementById('cName').value.trim(),
+        info: document.getElementById('cPassportTrade').value.trim(),
+        cv: document.getElementById('cCv').value.trim(),
+        med: document.getElementById('cMedical').value.trim(),
+        cert: document.getElementById('cCert').value.trim(),
+        vid: document.getElementById('cVideo').value.trim()
+      };
+    }
+
+    function saveCandidate() {
+      const d = getCandidateData();
+      if (!d.name || !d.info) return alert('প্রার্থীর নাম এবং পাসপোর্ট/পদের তথ্য লিখুন');
+      candidates.unshift({ id: Date.now(), ...d });
+      localStorage.setItem('dk_candidates', JSON.stringify(candidates));
+      renderCandidates();
+      alert('প্রার্থীর ডকুমেন্ট ও কাজের ভিডিও প্রোফাইল সেভ হয়েছে!');
+    }
+
+    function sendCandidateToWhatsApp() {
+      const d = getCandidateData();
+      if (!d.name || !d.info) return alert('আগে প্রার্থীর নাম ও তথ্য লিখুন');
+      const msg = `আসসালামু আলাইকুম DK Travels (ID: ${CONTACT_ID_NUMBER}),\nপ্রার্থীর প্রোফাইল:\nনাম: ${d.name}\nতথ্য: ${d.info}\nসিভি: ${d.cv || 'নেই'}\nমেডিকেল রিপোর্ট: ${d.med || 'নেই'}\nসার্টিফিকেট: ${d.cert || 'নেই'}\n২–৩ মিনিট কাজের ভিডিও: ${d.vid || 'নেই'}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderCandidates() {
+      const box = document.getElementById('candidateList');
+      if (!candidates.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = candidates.map(c => `
+        <div class="card">
+          <div class="job-title">${c.name}</div>
+          <div class="job-meta" style="margin-bottom:6px;">${c.info}</div>
+          <div class="doc-chips">
+            ${c.cv ? `<a class="doc-link" href="${c.cv}" target="_blank">📄 সিভি (CV)</a>` : ''}
+            ${c.med ? `<a class="doc-link" href="${c.med}" target="_blank">🩺 মেডিকেল রিপোর্ট</a>` : ''}
+            ${c.cert ? `<a class="doc-link" href="${c.cert}" target="_blank">🎓 সার্টিফিকেট</a>` : ''}
+            ${c.vid ? `<a class="doc-link" href="${c.vid}" target="_blank">🎥 ২–৩ মিনিট কাজের ভিডিও</a>` : ''}
+          </div>
+          <button class="btn btn-danger" onclick="deleteCandidate(${c.id})">মুছুন</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteCandidate(id) {
+      candidates = candidates.filter(c => c.id !== id);
+      localStorage.setItem('dk_candidates', JSON.stringify(candidates));
+      renderCandidates();
+    }
+
+    function showTab(id, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      el.classList.add('active');
+    }
+
+    function toggleLang() {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      document.getElementById('langBtn').innerText = lang === 'bn' ? 'English' : 'বাংলা';
+      document.getElementById('brandSubtitle').innerText = lang === 'bn'
+        ? 'International Manpower Recruitment & Visa Consultancy • ID/WhatsApp: +996708410162'
+        : 'Trusted Global Manpower Recruitment & Visa Consultancy • ID/WhatsApp: +996708410162';
+      document.getElementById('heroTitle').innerText = lang === 'bn'
+        ? 'স্বচ্ছ প্রক্রিয়ায় দক্ষ কর্মী নিয়োগ, ডকুমেন্ট ভেরিফিকেশন ও ভিসা সহায়তা'
+        : 'Transparent Overseas Recruitment, Skill Video Verification & Visa Support';
+      document.getElementById('heroSub').innerText = lang === 'bn'
+        ? 'মঙ্গোলিয়া ও আন্তর্জাতিক শ্রমবাজারের জন্য সিভি, মেডিকেল রিপোর্ট, সার্টিফিকেট এবং ২–৩ মিনিটের বাস্তব কাজের ভিডিও যাচাইসহ দ্রুত ও নির্ভরযোগ্য সেবা।'
+        : 'Streamlined overseas recruitment with CV, medical report, certificate, and 2–3 minute practical work video verification for Mongolia and global markets.';
+      document.getElementById('tJobs').innerText = lang === 'bn' ? 'চাকরির বিজ্ঞাপন' : 'Job Circulars';
+      document.getElementById('tPortfolio').innerText = lang === 'bn' ? 'সিভি ও কাজের ভিডিও' : 'CV & Work Video';
+      document.getElementById('tStatus').innerText = lang === 'bn' ? 'পাসপোর্ট / ভিসা চেক' : 'Visa Status';
+      document.getElementById('tGuide').innerText = lang === 'bn' ? 'ভিসা গাইড ও অফিস' : 'Visa Guide & Office';
+      document.getElementById('tAdmin').innerText = lang === 'bn' ? 'প্রশাসক (Admin)' : 'Admin';
+    }
+
+    function checkPassport() {
+      const val = document.getElementById('passportInput').value.trim().toUpperCase();
+      const res = document.getElementById('statusResult');
+      if (!val) return;
+      if (passports[val]) {
+        const p = passports[val];
+        res.innerHTML = `<div class="status-box">
+          <strong>নাম:</strong> ${p.name}<br/>
+          <strong>পাসপোর্ট:</strong> ${val}<br/>
+          <strong>গন্তব্য দেশ:</strong> ${p.country}<br/>
+          <strong>বর্তমান অবস্থা:</strong> <span style="color:#15803d; font-weight:700;">${p.stage}</span>
+        </div>`;
+      } else {
+        res.innerHTML = `<div class="status-box" style="background:#fef2f2; border-color:#fecaca;">
+          এই পাসপোর্ট নম্বরের তথ্য পাওয়া যায়নি। সঠিক নম্বর দিন অথবা ${CONTACT_ID_NUMBER} নম্বরে যোগাযোগ করুন।
+        </div>`;
+      }
+    }
+
+    function loginAdmin() {
+      if (document.getElementById('adminPin').value === '2818') {
+        document.getElementById('adminLoginBox').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        renderJobs();
+      } else {
+        alert('ভুল পিন! সঠিক পিন দিন।');
+      }
+    }
+
+    function addJob() {
+      const country = document.getElementById('jCountry').value.trim();
+      const role = document.getElementById('jRole').value.trim();
+      const salary = document.getElementById('jSalary').value.trim();
+      const note = document.getElementById('jNote').value.trim();
+      if (!country || !role) return alert('দেশ ও পদের নাম লিখুন');
+      jobs.unshift({ id: Date.now(), country, role, salary, note });
+      localStorage.setItem('dk_jobs', JSON.stringify(jobs));
       renderJobs();
-    } else {
-      alert('ভুল পিন! সঠিক পিন দিন।');
-    }
-  }
-
-  function addJob() {
-    const country = document.getElementById('jCountry').value.trim();
-    const role = document.getElementById('jRole').value.trim();
-    const salary = document.getElementById('jSalary').value.trim();
-    const note = document.getElementById('jNote').value.trim();
-    if (!country || !role) return alert('দেশ ও পদের নাম লিখুন');
-    jobs.unshift({ id: Date.now(), country, role, salary, note });
-    localStorage.setItem('dk_jobs', JSON.stringify(jobs));
-    renderJobs();
-    alert('নতুন বিজ্ঞাপন যুক্ত হয়েছে!');
-  }
-
-  function deleteJob(id) {
-    jobs = jobs.filter(j => j.id !== id);
-    localStorage.setItem('dk_jobs', JSON.stringify(jobs));
-    renderJobs();
-  }
-
-  function savePassport() {
-    const pNum = document.getElementById('pNum').value.trim().toUpperCase();
-    const pName = document.getElementById('pName').value.trim();
-    const pCountry = document.getElementById('pCountry').value.trim();
-    const pStage = document.getElementById('pStage').value;
-    if (!pNum || !pName) return alert('পাসপোর্ট নম্বর ও নাম লিখুন');
-    passports[pNum] = { name: pName, country: pCountry, stage: pStage };
-    localStorage.setItem('dk_passports', JSON.stringify(passports));
-    alert('পাসপোর্ট স্ট্যাটাস সেভ হয়েছে!');
-  }
-
-  function toggleAI() {
-    const m = document.getElementById('aiModal');
-    m.style.display = m.style.display === 'block' ? 'none' : 'block';
-  }
-
-  function askPreset(q) {
-    document.getElementById('aiText').value = q;
-    sendAI();
-  }
-
-  function sendAI() {
-    const inp = document.getElementById('aiText');
-    const q = inp.value.trim();
-    if (!q) return;
-    const body = document.getElementById('aiBody');
-    body.innerHTML += `<div class="msg msg-user">${q}</div>`;
-    inp.value = '';
-
-    let ans = `ধন্যবাদ! বিস্তারিত তথ্য ও সরাসরি আবেদনের জন্য ${CONTACT_ID_NUMBER} নম্বরে WhatsApp করুন বা উত্তরা/নয়াপল্টন অফিসে যোগাযোগ করুন।`;
-    const low = q.toLowerCase();
-    if (low.includes('ভিডিও') || low.includes('video') || low.includes('দক্ষ')) {
-      ans = "২ থেকে ৩ মিনিটের কাজের ভিডিওতে প্রার্থীর আসল কাজ (যেমন ওয়েল্ডিং, কার্পেন্ট্রি, ড্রাইভিং বা মেশিন চালানো) স্পষ্টভাবে দেখাতে হবে। ভিডিওটি Google Drive বা YouTube-এ আপলোড করে লিংকটি 'সিভি ও কাজের ভিডিও' ট্যাবে বসিয়ে দিন।";
-    } else if (low.includes('সিভি') || low.includes('মেডিকেল') || low.includes('সার্টিফিকেট') || low.includes('ডকুমেন্ট')) {
-      ans = "প্রার্থীর সিভি (CV), মেডিকেল রিপোর্ট, ট্রেড/শিক্ষাগত সার্টিফিকেট এবং কাজের ভিডিওর লিংক 'সিভি ও কাজের ভিডিও' ট্যাবে যুক্ত করে এক ক্লিকেই WhatsApp-এ পাঠানো যায়।";
-    } else if (low.includes('মঙ্গোলিয়া') || low.includes('mongolia') || low.includes('ভিসা') || low.includes('visa')) {
-      ans = `মঙ্গোলিয়ায় কনস্ট্রাকশন, ওয়েল্ডিং, কার্পেন্টিং, হেভি ড্রাইভিং ও ফ্যাক্টরি কাজে ভিসা প্রসেসিং চলছে। আবেদন করতে 'চাকরির বিজ্ঞাপন' ট্যাব থেকে WhatsApp (${CONTACT_ID_NUMBER})-এ ক্লিক করুন।`;
+      alert('নতুন বিজ্ঞাপন যুক্ত হয়েছে!');
     }
 
-    setTimeout(() => {
-      body.innerHTML += `<div class="msg msg-bot">${ans}</div>`;
-      body.scrollTop = body.scrollHeight;
-    }, 300);
-  }
+    function deleteJob(id) {
+      jobs = jobs.filter(j => j.id !== id);
+      localStorage.setItem('dk_jobs', JSON.stringify(jobs));
+      renderJobs();
+    }
 
-  renderJobs();
-  renderCandidates();
-</script>
+    function savePassport() {
+      const pNum = document.getElementById('pNum').value.trim().toUpperCase();
+      const pName = document.getElementById('pName').value.trim();
+      const pCountry = document.getElementById('pCountry').value.trim();
+      const pStage = document.getElementById('pStage').value;
+      if (!pNum || !pName) return alert('পাসপোর্ট নম্বর ও নাম লিখুন');
+      passports[pNum] = { name: pName, country: pCountry, stage: pStage };
+      localStorage.setItem('dk_passports', JSON.stringify(passports));
+      alert('পাসপোর্ট স্ট্যাটাস সেভ হয়েছে!');
+    }
+
+    function toggleAI() {
+      const m = document.getElementById('aiModal');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function askPreset(q) {
+      document.getElementById('aiText').value = q;
+      sendAI();
+    }
+
+    function sendAI() {
+      const inp = document.getElementById('aiText');
+      const q = inp.value.trim();
+      if (!q) return;
+      const body = document.getElementById('aiBody');
+      body.innerHTML += `<div class="msg msg-user">${q}</div>`;
+      inp.value = '';
+
+      let ans = `ধন্যবাদ! বিস্তারিত তথ্য ও সরাসরি আবেদনের জন্য ${CONTACT_ID_NUMBER} নম্বরে WhatsApp করুন বা উত্তরা/নয়াপল্টন অফিসে যোগাযোগ করুন।`;
+      const low = q.toLowerCase();
+      if (low.includes('ভিডিও') || low.includes('video') || low.includes('দক্ষ')) {
+        ans = "২ থেকে ৩ মিনিটের কাজের ভিডিওতে প্রার্থীর আসল কাজ (যেমন ওয়েল্ডিং, কার্পেন্ট্রি, ড্রাইভিং বা মেশিন চালানো) পরিষ্কারভাবে দেখাতে হবে। ভিডিওটি Google Drive বা YouTube-এ আপলোড করে লিংকটি 'সিভি ও কাজের ভিডিও' ট্যাবে বসিয়ে দিন।";
+      } else if (low.includes('সিভি') || low.includes('মেডিকেল') || low.includes('সার্টিফিকেট') || low.includes('ডকুমেন্ট')) {
+        ans = "প্রার্থীর সিভি (CV), মেডিকেল রিপোর্ট, ট্রেড/শিক্ষাগত সার্টিফিকেট এবং কাজের ভিডিওর লিংক 'সিভি ও কাজের ভিডিও' ট্যাবে সংরক্ষণ করে এক ক্লিকেই WhatsApp-এ পাঠানো যায়।";
+      } else if (low.includes('মঙ্গোলিয়া') || low.includes('mongolia') || low.includes('ভিসা') || low.includes('visa')) {
+        ans = `মঙ্গোলিয়ায় কনস্ট্রাকশন, ওয়েল্ডিং, কার্পেন্টিং, হেভি ড্রাইভিং ও ফ্যাক্টরি কাজে ভিসা প্রসেসিং চলছে। আবেদন করতে 'চাকরির বিজ্ঞাপন' ট্যাব থেকে WhatsApp (${CONTACT_ID_NUMBER})-এ ক্লিক করুন।`;
+      }
+
+      setTimeout(() => {
+        body.innerHTML += `<div class="msg msg-bot">${ans}</div>`;
+        body.scrollTop = body.scrollHeight;
+      }, 300);
+    }
+
+    renderJobs();
+    renderCandidates();
+  </script>
 </body>
 </html>
