@@ -1,22 +1,191 @@
-Create a complete professional bilingual website for DK Travels Bangladesh.
 
-Build a premium international corporate website with Bangla and English language options.
+-- DK TRAVELS DATABASE SETUP
+-- Version 1.0
 
-Include:
+create extension if not exists pgcrypto;
 
-- 9 independently manageable destination countries.
-- Mongolia, Laos, Vietnam, Maldives, Malaysia, Kyrgyzstan, Uzbekistan and Kazakhstan.
-- Garments, construction, factory, agriculture, greenhouse, welding, plumbing, carpentry, electrician, heavy equipment, hotel, restaurant, automobile, CNC and other job sectors.
-- Editable job advertisements and employer demands.
-- Candidate registration and private CV uploads.
-- Secure Admin Login and dashboard.
-- Visa processing and air ticket management with individual document uploads.
-- FAQ and support ticket system.
-- Independent edit, save, publish and delete functions for every section.
-- Supabase database and secure authentication.
-- Private storage for confidential documents.
-- PWA installation for Android.
-- WhatsApp contact: +996709410162.
-- Professional real workplace photography only. No cartoons or childish illustrations.
+-- 1. ADMIN USERS
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz default now()
+);
 
-Every feature must work, not just look like a demo. Build the application in stages and explain how to deploy it online.
+-- 2. WEBSITE CONTENT
+create table if not exists public.site_sections (
+  id uuid primary key default gen_random_uuid(),
+  section_key text unique not null,
+  title_en text,
+  title_bn text,
+  content_en text,
+  content_bn text,
+  updated_at timestamptz default now()
+);
+
+-- 3. JOBS
+create table if not exists public.jobs (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  country text,
+  category text,
+  salary text,
+  vacancies integer default 1,
+  description text,
+  requirements text,
+  status text default 'Open',
+  created_at timestamptz default now()
+);
+
+-- 4. CANDIDATES
+create table if not exists public.candidates (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  phone text not null,
+  email text,
+  profession text not null,
+  experience_years integer default 0,
+  expected_salary text,
+  preferred_country text,
+  notes text,
+  cv_path text,
+  status text default 'New',
+  created_at timestamptz default now()
+);
+
+-- 5. REVIEWS
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  customer_name text not null,
+  review_text text not null,
+  rating integer check (rating between 1 and 5),
+  approved boolean default false,
+  created_at timestamptz default now()
+);
+
+-- ADMIN CHECK FUNCTION
+create or replace function public.is_dk_admin()
+returns boolean
+language sql
+security definer
+set search_path = ''
+stable
+as $$
+  select exists (
+    select 1 from public.admins
+    where user_id = (select auth.uid())
+  );
+$$;
+
+revoke all on function public.is_dk_admin() from public;
+grant execute on function public.is_dk_admin() to authenticated;
+
+-- ENABLE ROW LEVEL SECURITY
+alter table public.admins enable row level security;
+alter table public.site_sections enable row level security;
+alter table public.jobs enable row level security;
+alter table public.candidates enable row level security;
+alter table public.reviews enable row level security;
+
+-- ADMIN POLICIES
+create policy "Admins can view admin list"
+on public.admins for select to authenticated
+using (public.is_dk_admin());
+
+create policy "Admins manage website sections"
+on public.site_sections for all to authenticated
+using (public.is_dk_admin())
+with check (public.is_dk_admin());
+
+create policy "Public can view open jobs"
+on public.jobs for select to anon, authenticated
+using (status = 'Open' or public.is_dk_admin());
+
+create policy "Admins manage jobs"
+on public.jobs for all to authenticated
+using (public.is_dk_admin())
+with check (public.is_dk_admin());
+
+-- CANDIDATE REGISTRATION
+create policy "Public can submit candidate application"
+on public.candidates for insert to anon, authenticated
+with check (
+  length(trim(full_name)) between 2 and 120
+  and length(trim(phone)) between 6 and 30
+  and length(trim(profession)) between 2 and 100
+  and (experience_years is null or experience_years between 0 and 60)
+  and status = 'New'
+);
+
+create policy "Admins manage candidates"
+on public.candidates for all to authenticated
+using (public.is_dk_admin())
+with check (public.is_dk_admin());
+
+-- PUBLIC REVIEWS
+create policy "Public can submit reviews"
+on public.reviews for insert to anon, authenticated
+with check (
+  length(trim(customer_name)) between 2 and 120
+  and length(trim(review_text)) between 5 and 2000
+  and approved = false
+);
+
+create policy "Public can view approved reviews"
+on public.reviews for select to anon, authenticated
+using (approved = true or public.is_dk_admin());
+
+create policy "Admins manage reviews"
+on public.reviews for all to authenticated
+using (public.is_dk_admin())
+with check (public.is_dk_admin());
+
+-- STORAGE: PRIVATE CV BUCKET
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'candidate-private',
+  'candidate-private',
+  false,
+  5242880,
+  array[
+    'application/pdf',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  ]
+)
+on conflict (id) do update set
+  public = false,
+  file_size_limit = 5242880,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+-- Public can upload CVs, but cannot read or list them
+create policy "Applicants can upload CV"
+on storage.objects for insert to anon, authenticated
+with check (
+  bucket_id = 'candidate-private'
+  and (storage.foldername(name))[1] = 'applications'
+);
+
+-- Admins can read CV files
+create policy "Admins can read CV"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'candidate-private'
+  and public.is_dk_admin()
+);
+
+create policy "Admins can delete CV"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'candidate-private'
+  and public.is_dk_admin()
+);
+
+-- GRANTS
+grant select, insert, update, delete on public.admins to authenticated;
+grant select, insert, update, delete on public.site_sections to authenticated;
+grant select, insert, update, delete on public.jobs to authenticated;
+grant select, insert on public.candidates to anon;
+grant select, insert, update, delete on public.candidates to authenticated;
+grant select, insert, update, delete on public.reviews to anon, authenticated;
+grant usage on schema public to anon, authenticated;
+
+-- END
